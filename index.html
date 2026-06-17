@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GV Alliance Partners — Business Advisory & Market Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16211C;
+    --paper:#F3F4F0;
+    --pine:#0C4C3A;
+    --pine-deep:#082A21;
+    --brass:#B5863C;
+    --brass-soft:#C9A05A;
+    --line:#D9D8CE;
+    --muted:#5B6660;
+    --paper-card:#FAFAF7;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Manrope",system-ui,sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--brass);color:#fff}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  /* eyebrow label with brass marker */
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:.72rem;font-weight:600;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .eyebrow::before{
+    content:"";width:26px;height:1px;background:var(--brass);display:inline-block;
+  }
+  .eyebrow.on-dark{color:#B7C2BB}
+
+  /* ===== NAV ===== */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(243,244,240,.82);
+    backdrop-filter:saturate(140%) blur(12px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s, background .3s;
+  }
+  header.nav.scrolled{border-color:var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .brand{display:flex;align-items:baseline;gap:9px;font-family:"Fraunces";font-weight:500}
+  .brand .mark{
+    font-size:1.45rem;letter-spacing:-.01em;color:var(--pine);
+  }
+  .brand .mark b{color:var(--brass);font-weight:500}
+  .brand .sub{
+    font-family:"Manrope";font-size:.62rem;font-weight:600;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .nav-links{display:flex;align-items:center;gap:34px}
+  .nav-links a{font-size:.92rem;font-weight:500;color:var(--ink);position:relative}
+  .nav-links a:not(.btn)::after{
+    content:"";position:absolute;left:0;bottom:-6px;width:0;height:1.5px;
+    background:var(--brass);transition:width .3s ease;
+  }
+  .nav-links a:not(.btn):hover::after{width:100%}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--pine);color:#fff;
+    padding:11px 20px;border-radius:2px;font-weight:600;font-size:.9rem;
+    transition:background .25s, transform .25s;
+  }
+  .btn:hover{background:var(--pine-deep);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+  .btn.brass{background:var(--brass)}
+  .btn.brass:hover{background:#9c7230}
+  .nav-toggle{display:none;background:none;border:0;cursor:pointer;font-size:1.5rem;color:var(--ink)}
+
+  /* ===== HERO ===== */
+  .hero{position:relative;padding:78px 0 96px}
+  .hero-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:56px;align-items:end}
+  .hero h1{
+    font-family:"Fraunces";font-weight:400;
+    font-size:clamp(2.6rem,6.2vw,5rem);
+    line-height:1.02;letter-spacing:-.02em;
+    margin:24px 0 0;
+  }
+  .hero h1 em{font-style:italic;color:var(--pine)}
+  .hero h1 .brass-word{color:var(--brass);font-style:italic}
+  .hero p.lede{
+    font-size:1.12rem;color:var(--muted);max-width:46ch;margin-top:26px;
+  }
+  .hero-cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+  .hero-side{padding-bottom:8px}
+  .hero-side .stat-block{border-top:1px solid var(--line);padding:18px 0}
+  .hero-side .stat-block:last-child{border-bottom:1px solid var(--line)}
+  .hero-side .s-label{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .hero-side .s-val{font-family:"Fraunces";font-size:1.32rem;margin-top:4px;color:var(--ink)}
+
+  /* sector marquee */
+  .sectors-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:var(--paper)}
+  .marquee{display:flex;gap:0;white-space:nowrap;animation:scroll 28s linear infinite}
+  .marquee span{
+    font-family:"Fraunces";font-size:1.05rem;color:var(--ink);
+    padding:18px 38px;display:inline-flex;align-items:center;gap:38px;
+  }
+  .marquee span::after{content:"·";color:var(--brass)}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ===== SECTION SHELL ===== */
+  section.block{padding:104px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:54px;flex-wrap:wrap}
+  .sec-head h2{
+    font-family:"Fraunces";font-weight:400;font-size:clamp(2rem,4vw,3.1rem);
+    line-height:1.08;letter-spacing:-.015em;max-width:18ch;margin-top:16px;
+  }
+  .sec-head .head-note{max-width:34ch;color:var(--muted);font-size:1rem}
+
+  /* ===== FIRM ===== */
+  .firm{background:var(--pine-deep);color:#EAEFEA}
+  .firm .eyebrow{color:#B7C2BB}
+  .firm-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .firm h2{font-family:"Fraunces";font-weight:400;font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1.12;letter-spacing:-.01em;color:#fff;margin-top:18px}
+  .firm h2 em{font-style:italic;color:var(--brass-soft)}
+  .firm p{color:#C3CDC6;margin-top:22px;font-size:1.06rem;max-width:48ch}
+  .firm-pillars{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12)}
+  .pillar{background:var(--pine-deep);padding:30px 26px}
+  .pillar .p-num{font-family:"Fraunces";color:var(--brass-soft);font-size:.95rem}
+  .pillar h3{font-size:1.06rem;font-weight:600;color:#fff;margin:10px 0 8px}
+  .pillar p{font-size:.92rem;color:#A9B5AE;margin:0;max-width:none}
+
+  /* ===== SERVICES ===== */
+  .services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .svc{background:var(--paper-card);padding:42px 38px;position:relative;transition:background .3s}
+  .svc:hover{background:#fff}
+  .svc .svc-idx{font-family:"Fraunces";color:var(--brass);font-size:.9rem;letter-spacing:.04em}
+  .svc h3{font-family:"Fraunces";font-weight:500;font-size:1.5rem;margin:14px 0 12px;letter-spacing:-.01em}
+  .svc p{color:var(--muted);font-size:.98rem;max-width:42ch}
+  .svc .svc-tags{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+  .svc .svc-tags span{font-size:.74rem;color:var(--pine);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:600}
+  .svc .arrow{position:absolute;top:42px;right:38px;color:var(--line);transition:color .3s,transform .3s;font-size:1.2rem}
+  .svc:hover .arrow{color:var(--brass);transform:translate(3px,-3px)}
+
+  /* ===== APPROACH (value chain) ===== */
+  .approach{background:var(--ink);color:#E8ECE8}
+  .approach .eyebrow{color:#9DAAA2}
+  .approach h2{color:#fff;font-family:"Fraunces";font-weight:400;font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.015em;margin-top:16px;max-width:20ch;line-height:1.08}
+  .chain{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:60px}
+  .step{position:relative;padding-top:26px;border-top:1px solid rgba(255,255,255,.18)}
+  .step .st-num{font-family:"Fraunces";font-size:2.4rem;color:var(--brass-soft);line-height:1}
+  .step h3{font-size:1.1rem;font-weight:600;color:#fff;margin:16px 0 10px}
+  .step p{font-size:.92rem;color:#A6B1AA}
+  .step::before{content:"";position:absolute;top:-1px;left:0;width:0;height:1px;background:var(--brass);transition:width .8s ease}
+  .step.lit::before{width:64px}
+
+  /* ===== INDUSTRIES ===== */
+  .ind-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .ind{border:1px solid var(--line);background:var(--paper-card);padding:30px 24px;transition:transform .3s,border-color .3s}
+  .ind:hover{transform:translateY(-4px);border-color:var(--brass)}
+  .ind .ind-mark{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--brass);display:flex;align-items:center;justify-content:center;color:var(--pine);font-family:"Fraunces";margin-bottom:18px}
+  .ind h3{font-family:"Fraunces";font-weight:500;font-size:1.2rem;margin-bottom:8px}
+  .ind p{font-size:.88rem;color:var(--muted)}
+
+  /* ===== CAREERS ===== */
+  .careers{background:var(--pine);color:#EAF1EC}
+  .careers .eyebrow{color:#B7C9BF}
+  .careers-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:54px;align-items:center}
+  .careers h2{font-family:"Fraunces";font-weight:400;font-size:clamp(1.9rem,3.4vw,2.7rem);color:#fff;letter-spacing:-.01em;margin-top:16px;line-height:1.1}
+  .careers p{color:#CADAD0;margin-top:20px;max-width:42ch}
+  .roles{display:flex;flex-direction:column;gap:0}
+  .role{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 4px;border-top:1px solid rgba(255,255,255,.18);transition:padding-left .3s}
+  .role:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
+  .role:hover{padding-left:14px}
+  .role .r-title{font-family:"Fraunces";font-size:1.15rem;color:#fff}
+  .role .r-meta{font-size:.8rem;color:#A9C0B2;letter-spacing:.05em;text-transform:uppercase}
+  .role .r-go{color:var(--brass-soft);font-size:1.1rem;transition:transform .3s}
+  .role:hover .r-go{transform:translateX(4px)}
+
+  /* ===== CONTACT ===== */
+  .contact{padding:120px 0}
+  .contact-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+  .contact h2{font-family:"Fraunces";font-weight:400;font-size:clamp(2.2rem,4.6vw,3.6rem);letter-spacing:-.02em;line-height:1.04;margin-top:16px}
+  .contact h2 em{font-style:italic;color:var(--pine)}
+  .contact p{color:var(--muted);margin-top:22px;font-size:1.06rem;max-width:40ch}
+  .contact-card{background:var(--ink);color:#E8ECE8;padding:42px 38px;border-radius:3px}
+  .contact-card .cc-row{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+  .contact-card .cc-row:last-child{border-bottom:0;padding-bottom:0}
+  .contact-card .cc-label{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#94A29A;font-weight:600}
+  .contact-card .cc-val{font-family:"Fraunces";font-size:1.2rem;color:#fff;margin-top:6px}
+  .contact-card .btn{margin-top:30px;width:100%;justify-content:center}
+
+  /* ===== FOOTER ===== */
+  footer.site{background:var(--pine-deep);color:#A9B5AE;padding:56px 0 30px}
+  .foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .foot-brand .mark{font-family:"Fraunces";font-size:1.5rem;color:#fff}
+  .foot-brand .mark b{color:var(--brass-soft);font-weight:500}
+  .foot-brand p{margin-top:14px;max-width:34ch;font-size:.92rem}
+  .foot-cols{display:flex;gap:64px;flex-wrap:wrap}
+  .foot-col h4{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:16px}
+  .foot-col a,.foot-col span{display:block;font-size:.92rem;margin-bottom:10px;color:#A9B5AE;transition:color .2s}
+  .foot-col a:hover{color:var(--brass-soft)}
+  .foot-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:24px;font-size:.82rem;color:#7E8C84}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    .hero-grid,.firm-grid,.careers-grid,.contact-inner{grid-template-columns:1fr;gap:40px}
+    .hero{padding:48px 0 72px}
+    .chain{grid-template-columns:1fr 1fr;gap:30px 26px}
+    .ind-grid{grid-template-columns:1fr 1fr}
+    .services-grid{grid-template-columns:1fr}
+    .firm-pillars{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:640px){
+    .nav-links{
+      position:fixed;inset:74px 0 auto 0;background:var(--paper);
+      flex-direction:column;align-items:flex-start;gap:0;padding:0 28px;
+      border-bottom:1px solid var(--line);
+      max-height:0;overflow:hidden;transition:max-height .35s ease;
+    }
+    .nav-links.open{max-height:420px;padding:14px 28px 24px}
+    .nav-links a{width:100%;padding:13px 0;border-bottom:1px solid var(--line)}
+    .nav-links a:not(.btn)::after{display:none}
+    .nav-links .btn{margin-top:12px;width:100%;justify-content:center}
+    .nav-toggle{display:block}
+    .chain,.ind-grid{grid-template-columns:1fr}
+    .sec-head{flex-direction:column;align-items:flex-start}
+    section.block{padding:74px 0}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="GV Alliance Partners home">
+      <span class="mark">GV<b>A</b>lliance</span>
+      <span class="sub">Partners</span>
+    </a>
+    <nav class="nav-links" id="menu" aria-label="Primary">
+      <a href="#firm">The Firm</a>
+      <a href="#services">Services</a>
+      <a href="#industries">Industries</a>
+      <a href="#careers">Careers</a>
+      <a class="btn" href="#contact">Contact us</a>
+    </nav>
+    <button class="nav-toggle" id="toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<a id="top"></a>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-main">
+      <span class="eyebrow reveal">Business advisory &amp; market intelligence</span>
+      <h1 class="reveal">Where <em>strategy</em> meets <span class="brass-word">delivery</span>.</h1>
+      <p class="lede reveal">Growth in Value Alliance helps organisations turn market intelligence into clear strategy — and strategy into working systems that move the business forward.</p>
+      <div class="hero-cta reveal">
+        <a class="btn" href="#contact">Start a conversation →</a>
+        <a class="btn ghost" href="#services">Explore our services</a>
+      </div>
+    </div>
+    <aside class="hero-side reveal">
+      <div class="stat-block">
+        <div class="s-label">Discipline</div>
+        <div class="s-val">Market intelligence</div>
+      </div>
+      <div class="stat-block">
+        <div class="s-label">Discipline</div>
+        <div class="s-val">Strategy &amp; advisory</div>
+      </div>
+      <div class="stat-block">
+        <div class="s-label">Discipline</div>
+        <div class="s-val">IT solution delivery</div>
+      </div>
+      <div class="stat-block">
+        <div class="s-label">Discipline</div>
+        <div class="s-val">Talent &amp; training</div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- SECTOR STRIP -->
+<div class="sectors-strip" aria-hidden="true">
+  <div class="marquee">
+    <span>Telecommunications<span></span></span><span>Financial Services</span><span>Retail</span><span>Utilities</span>
+    <span>Telecommunications</span><span>Financial Services</span><span>Retail</span><span>Utilities</span>
+  </div>
+</div>
+
+<!-- THE FIRM -->
+<section class="block firm" id="firm">
+  <div class="wrap firm-grid">
+    <div>
+      <span class="eyebrow on-dark reveal">The firm</span>
+      <h2 class="reveal">A partner for organisations that intend to <em>grow in value</em>.</h2>
+      <p class="reveal">Growth in Value Alliance (GVA) Partners is a business advisory and market-intelligence firm. We help organisations reach their growth ambitions through market intelligence, strategy blueprints, IT solution delivery and operations-improvement capability — combined under one roof so insight never gets lost on the way to execution.</p>
+    </div>
+    <div class="firm-pillars reveal">
+      <div class="pillar"><div class="p-num">01</div><h3>Intelligence-led</h3><p>Decisions grounded in real market data, not assumption.</p></div>
+      <div class="pillar"><div class="p-num">02</div><h3>End-to-end</h3><p>From the boardroom strategy to the systems that run it.</p></div>
+      <div class="pillar"><div class="p-num">03</div><h3>Sector-deep</h3><p>Focused expertise across four core industries.</p></div>
+      <div class="pillar"><div class="p-num">04</div><h3>Outcome-first</h3><p>Measured by the value we leave behind, not the deck.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="block" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow reveal">Products &amp; services</span>
+        <h2 class="reveal">Four capabilities, working as one.</h2>
+      </div>
+      <p class="head-note reveal">Engage a single discipline, or the full path from market insight to a system in production.</p>
+    </div>
+    <div class="services-grid">
+      <article class="svc reveal">
+        <span class="arrow">↗</span>
+        <div class="svc-idx">Service 01</div>
+        <h3>Business Consulting</h3>
+        <p>Strategy blueprints, market intelligence and operational improvement that translate growth ambitions into a plan leadership can act on.</p>
+        <div class="svc-tags"><span>Strategy</span><span>Market research</span><span>Operations</span></div>
+      </article>
+      <article class="svc reveal">
+        <span class="arrow">↗</span>
+        <div class="svc-idx">Service 02</div>
+        <h3>IT Project Consulting</h3>
+        <p>Solution delivery and project leadership that take a strategy off the page and into working, supported technology.</p>
+        <div class="svc-tags"><span>Delivery</span><span>Architecture</span><span>Programme management</span></div>
+      </article>
+      <article class="svc reveal">
+        <span class="arrow">↗</span>
+        <div class="svc-idx">Service 03</div>
+        <h3>Recruitment &amp; Outsourcing</h3>
+        <p>The right specialists, placed or managed on your behalf — so capability scales with the work rather than lagging behind it.</p>
+        <div class="svc-tags"><span>Talent</span><span>Managed teams</span><span>Resourcing</span></div>
+      </article>
+      <article class="svc reveal">
+        <span class="arrow">↗</span>
+        <div class="svc-idx">Service 04</div>
+        <h3>Training</h3>
+        <p>Practical, role-focused programmes that build lasting skills inside the organisation long after an engagement ends.</p>
+        <div class="svc-tags"><span>Upskilling</span><span>Workshops</span><span>Certification</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH / VALUE CHAIN -->
+<section class="block approach" id="approach">
+  <div class="wrap">
+    <span class="eyebrow reveal">How we work</span>
+    <h2 class="reveal">From insight to outcome, in one continuous line.</h2>
+    <div class="chain">
+      <div class="step reveal"><div class="st-num">01</div><h3>Market intelligence</h3><p>We learn the market and your position in it — the data that should drive every decision after.</p></div>
+      <div class="step reveal"><div class="st-num">02</div><h3>Strategy blueprint</h3><p>Intelligence becomes a clear, prioritised plan with the moves that matter most.</p></div>
+      <div class="step reveal"><div class="st-num">03</div><h3>IT delivery</h3><p>We build and deliver the systems the strategy depends on, end to end.</p></div>
+      <div class="step reveal"><div class="st-num">04</div><h3>Operations improvement</h3><p>We tune the business around the new capability so value compounds over time.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="block" id="industries">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow reveal">Industry focus</span>
+        <h2 class="reveal">Depth in the sectors we serve.</h2>
+      </div>
+      <p class="head-note reveal">We concentrate where our intelligence and delivery experience run deepest.</p>
+    </div>
+    <div class="ind-grid">
+      <div class="ind reveal"><div class="ind-mark">T</div><h3>Telecommunications</h3><p>Operators and providers navigating a fast-moving, data-rich market.</p></div>
+      <div class="ind reveal"><div class="ind-mark">F</div><h3>Financial Services</h3><p>Banks and institutions modernising operations and decisioning.</p></div>
+      <div class="ind reveal"><div class="ind-mark">R</div><h3>Retail</h3><p>Brands turning customer insight into commercial advantage.</p></div>
+      <div class="ind reveal"><div class="ind-mark">U</div><h3>Utilities</h3><p>Providers improving service, systems and operational resilience.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREERS -->
+<section class="block careers" id="careers">
+  <div class="wrap careers-grid">
+    <div>
+      <span class="eyebrow on-dark reveal">Careers</span>
+      <h2 class="reveal">Build a career on real impact.</h2>
+      <p class="reveal">We bring strategists, engineers and analysts together on work that genuinely moves organisations. A selection of roles we hire for:</p>
+    </div>
+    <div class="roles reveal">
+      <a class="role" href="#contact"><div><div class="r-title">Enterprise Architect</div><div class="r-meta">Technology · Full-time</div></div><span class="r-go">→</span></a>
+      <a class="role" href="#contact"><div><div class="r-title">Application Developer Lead</div><div class="r-meta">Engineering · Full-time</div></div><span class="r-go">→</span></a>
+      <a class="role" href="#contact"><div><div class="r-title">Business Development Manager</div><div class="r-meta">Commercial · Full-time</div></div><span class="r-go">→</span></a>
+      <a class="role" href="#contact"><div><div class="r-title">Infrastructure Specialist</div><div class="r-meta">Technology · Full-time</div></div><span class="r-go">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap contact-inner">
+    <div>
+      <span class="eyebrow reveal">Contact us</span>
+      <h2 class="reveal">Let's talk about your <em>next move</em>.</h2>
+      <p class="reveal">Tell us where you want to grow. We'll bring the intelligence, the strategy and the people to get you there.</p>
+    </div>
+    <div class="contact-card reveal">
+      <div class="cc-row"><div class="cc-label">Email</div><div class="cc-val">info@gvapartners.com</div></div>
+      <div class="cc-row"><div class="cc-label">Enquiries</div><div class="cc-val">Advisory &amp; project delivery</div></div>
+      <div class="cc-row"><div class="cc-label">Response</div><div class="cc-val">Within two business days</div></div>
+      <a class="btn brass" href="mailto:info@gvapartners.com">Send us a message →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="mark">GV<b>A</b>lliance Partners</div>
+        <p>Business advisory and market intelligence. Turning insight into strategy, and strategy into working systems.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>Company</h4>
+          <a href="#firm">The Firm</a>
+          <a href="#services">Services</a>
+          <a href="#industries">Industries</a>
+          <a href="#careers">Careers</a>
+        </div>
+        <div class="foot-col">
+          <h4>Sectors</h4>
+          <span>Telecommunications</span>
+          <span>Financial Services</span>
+          <span>Retail</span>
+          <span>Utilities</span>
+        </div>
+        <div class="foot-col">
+          <h4>Get in touch</h4>
+          <a href="#contact">Contact us</a>
+          <a href="mailto:info@gvapartners.com">info@gvapartners.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Growth in Value Alliance Partners.</span>
+      <span>Concept redesign — design demonstration.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // sticky nav border
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10));
+
+  // mobile menu
+  const toggle=document.getElementById('toggle'),menu=document.getElementById('menu');
+  toggle.addEventListener('click',()=>{
+    const open=menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open);
+    toggle.textContent=open?'✕':'☰';
+  });
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    menu.classList.remove('open');toggle.textContent='☰';toggle.setAttribute('aria-expanded',false);
+  }));
+
+  // reveal on scroll
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+      if(e.target.classList.contains('step'))e.target.classList.add('lit');
+      io.unobserve(e.target);}});
+  },{threshold:.14});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{
+    el.style.transitionDelay=(i%4*60)+'ms';io.observe(el);
+  });
+</script>
+</body>
+</html>
